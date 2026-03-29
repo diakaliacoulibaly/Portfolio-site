@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projets — COULIBALY Diakalia</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.projects-body { padding: 56px 6vw 0; }
+.proj-intro { color: var(--muted); font-weight: 300; max-width: 600px; margin-bottom: 56px; line-height: 1.8; }
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  transition: border-color 0.2s;
+}
+.project-card:hover { border-color: rgba(0,229,176,0.2); }
+
+.proj-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 20px;
+  padding: 32px 36px;
+  cursor: pointer;
+}
+.proj-num {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.proj-header h2 { font-size: 1.6rem; margin-bottom: 12px; transition: color 0.2s; }
+.project-card:hover .proj-header h2 { color: var(--accent); }
+.proj-desc { color: var(--muted); font-size: 14px; font-weight: 300; max-width: 650px; line-height: 1.7; }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.proj-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.proj-link {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid rgba(0,229,176,0.3);
+  padding: 10px 18px;
+  border-radius: 4px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.proj-link:hover { background: rgba(0,229,176,0.08); }
+.proj-toggle {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted);
+  font-size: 18px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.proj-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.proj-toggle.open { background: rgba(0,229,176,0.08); border-color: var(--accent); color: var(--accent); transform: rotate(45deg); }
+
+.proj-detail {
+  display: none;
+  padding: 0 36px 32px;
+  border-top: 1px solid var(--border);
+  margin-top: 0;
+}
+.proj-detail.open {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding-top: 28px;
+}
+.detail-block h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.detail-block p { font-size: 14px; color: var(--muted); font-weight: 300; line-height: 1.7; }
+
+/* Side stats */
+.proj-stat-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.proj-stat {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+@media(max-width:768px){
+  .proj-header { grid-template-columns: 1fr; }
+  .proj-actions { flex-direction: row; align-items: center; }
+  .proj-detail.open { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">DC<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="about.html">À propos</a></li>
+    <li><a href="skills.html">Compétences</a></li>
+    <li><a href="projects.html" class="active">Projets</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Me contacter →</a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Accueil</a>
+  <a href="about.html">À propos</a>
+  <a href="skills.html">Compétences</a>
+  <a href="projects.html" class="active">Projets</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="section-label">Projets</div>
+    <h1>Réalisations<br>concrètes</h1>
+  </div>
+
+  <div class="projects-body">
+    <p class="proj-intro reveal">
+      Chaque projet répond à un problème réel — de la santé publique à l'optimisation commerciale. Cliquez sur un projet pour découvrir les détails, les données et les résultats.
+    </p>
+
+    <!-- Projet 1 -->
+    <div class="project-card reveal">
+      <div class="proj-header" onclick="toggleProj('p1','t1')">
+        <div>
+          <div class="proj-num">01 · Santé publique · Développement web</div>
+          <h2>Pharmafunder</h2>
+          <p class="proj-desc">Plateforme web centralisant l'accès aux produits pharmaceutiques en ville, avec géolocalisation des pharmacies et comparaison des stocks disponibles en temps réel.</p>
+          <div class="proj-tags">
+            <span class="tag featured">PHP</span>
+            <span class="tag featured">MySQL</span>
+            <span class="tag featured">JavaScript</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">API Géolocalisation</span>
+          </div>
+          <div class="proj-stat-row">
+            <span class="proj-stat">🎯 Impact local</span>
+            <span class="proj-stat">🏥 Santé publique</span>
+            <span class="proj-stat">🗺 Géolocalisation</span>
+          </div>
+        </div>
+        <div class="proj-actions">
+          <a href="https://github.com/diakaliacoulibaly/Pharmafinder.bf" target="_blank" class="proj-link" onclick="event.stopPropagation()">GitHub →</a>
+          <button class="proj-toggle" id="t1">+</button>
+        </div>
+      </div>
+      <div class="proj-detail" id="p1">
+        <div class="detail-block">
+          <h4>Problème identifié</h4>
+          <p>L'accès aux produits pharmaceutiques était difficile pour de nombreux habitants de la ville, faute d'une plateforme centralisée permettant de localiser et comparer les disponibilités entre pharmacies.</p>
+        </div>
+        <div class="detail-block">
+          <h4>Données utilisées</h4>
+          <p>Informations sur les pharmacies locales, inventaires de produits, et données de localisation GPS pour faciliter la recherche géographique des médicaments disponibles.</p>
+        </div>
+        <div class="detail-block">
+          <h4>Outils & technologies</h4>
+          <p>Développement web avec HTML, CSS, JavaScript et PHP. Base de données MySQL pour la gestion des stocks. Intégration d'API de géolocalisation pour la cartographie interactive.</p>
+        </div>
+        <div class="detail-block">
+          <h4>Résultats obtenus</h4>
+          <p>Une plateforme fonctionnelle qui simplifie l'accès aux médicaments, améliore la visibilité des pharmacies locales et offre aux habitants un outil pratique pour trouver rapidement les produits dont ils ont besoin.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projet 2 -->
+    <div class="project-card reveal" style="transition-delay:0.08s">
+      <div class="proj-header" onclick="toggleProj('p2','t2')">
+        <div>
+          <div class="proj-num">02 · Développement web · Institutionnel</div>
+          <h2>Site vitrine ESI</h2>
+          <p class="proj-desc">Site vitrine professionnel pour l'École Supérieure d'Informatique — présentation claire des formations, valeurs et informations institutionnelles pour attirer de nouveaux étudiants.</p>
+          <div class="proj-tags">
+            <span class="tag featured">HTML</span>
+            <span class="tag featured">CSS</span>
+            <span class="tag featured">JavaScript</span>
+            <span class="tag">Design UI</span>
+          </div>
+          <div class="proj-stat-row">
+            <span class="proj-stat">🏫 Éducation</span>
+            <span class="proj-stat">🌐 Web</span>
+            <span class="proj-stat">📱 Responsive</span>
+          </div>
+        </div>
+        <div class="proj-actions">
+          <a href="https://github.com/diakaliacoulibaly/ESI" target="_blank" class="proj-link" onclick="event.stopPropagation()">GitHub →</a>
+          <button class="proj-toggle" id="t2">+</button>
+        </div>
+      </div>
+      <div class="proj-detail" id="p2">
+        <div class="detail-block">
+          <h4>Problème identifié</h4>
+          <p>L'école ESI avait besoin d'une présence en ligne claire et professionnelle pour présenter ses formations, ses valeurs et faciliter l'attraction de nouveaux étudiants.</p>
+        </div>
+        <div class="detail-block">
+          <h4>Données utilisées</h4>
+          <p>Informations institutionnelles de l'école : programmes de formation, contacts, présentation générale, contenus textuels et visuels fournis par l'administration.</p>
+        </div>
+        <div class="detail-block">
+          <h4>Outils & technologies</h4>
+          <p>Développement web avec HTML, CSS et JavaScript. Conception d'une interface simple et intuitive, hébergement sur un serveur accessible au public.</p>
+        </div>
+        <div class="detail-block">
+          <h4>Résultats obtenus</h4>
+          <p>Un site vitrine moderne et fonctionnel, offrant une meilleure visibilité à l'école et facilitant l'accès aux informations pour les étudiants potentiels et les visiteurs.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projet 3 -->
+    <div class="project-card reveal" style="transition-delay:0.16s">
+      <div class="proj-header" onclick="toggleProj('p3','t3')">
+        <div>
+          <div class="proj-num">03 · Machine Learning · Business</div>
+          <h2>Analyse prédictive des ventes</h2>
+          <p class="proj-desc">Modèle de machine learning pour estimer les ventes futures et aider les entreprises locales à optimiser leurs stocks, réduire les ruptures et planifier leurs approvisionnements.</p>
+          <div class="proj-tags">
+            <span class="tag featured">Python</span>
+            <span class="tag featured">Scikit-learn</span>
+            <span class="tag featured">Power BI</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">SQL</span>
+          </div>
+          <div class="proj-stat-row">
+            <span class="proj-stat">📈 Prédictif</span>
+            <span class="proj-stat">🏪 Commerce local</span>
+            <span class="proj-stat">📊 Dashboard</span>
+          </div>
+        </div>
+        <div class="proj-actions">
+          <a href="https://github.com/diakaliacoulibaly/Predictive-sales" target="_blank" class="proj-link" onclick="event.stopPropagation()">GitHub →</a>
+          <button class="proj-toggle" id="t3">+</button>
+        </div>
+      </div>
+      <div class="proj-detail" id="p3">
+        <div class="detail-block">
+          <h4>Problème identifié</h4>
+          <p>Les entreprises locales manquent d'outils pour anticiper leurs ventes et optimiser leurs stocks, entraînant des pertes liées aux sur-stocks ou aux ruptures d'approvisionnement.</p>
+        </div>
+        <div class="detail-block">
+          <h4>Données utilisées</h4>
+          <p>Historique des ventes sur plusieurs années, données saisonnières, tendances de consommation et indicateurs économiques locaux pour l'entraînement du modèle.</p>
+        </div>
+        <div class="detail-block">
+          <h4>Outils & technologies</h4>
+          <p>Python avec Pandas pour la préparation des données, Scikit-learn pour les modèles prédictifs (régression, Random Forest), SQL pour la gestion des données, Power BI pour la visualisation.</p>
+        </div>
+        <div class="detail-block">
+          <h4>Résultats attendus</h4>
+          <p>Un modèle capable d'estimer les ventes futures avec un dashboard Power BI montrant prévisions mensuelles, indicateurs clés et tendances par catégorie de produits.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projet 4 -->
+    <div class="project-card reveal" style="transition-delay:0.24s">
+      <div class="proj-header" onclick="toggleProj('p4','t4')">
+        <div>
+          <div class="proj-num">04 · Santé publique · Data Science</div>
+          <h2>Analyse du paludisme en Afrique</h2>
+          <p class="proj-desc">Dashboard interactif pour suivre l'évolution du paludisme par région, relier les facteurs climatiques aux variations de la maladie et fournir un outil d'aide à la décision sanitaire.</p>
+          <div class="proj-tags">
+            <span class="tag featured">Python</span>
+            <span class="tag featured">Power BI</span>
+            <span class="tag featured">Seaborn</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Données OMS</span>
+          </div>
+          <div class="proj-stat-row">
+            <span class="proj-stat">🦟 Santé Afrique</span>
+            <span class="proj-stat">🌡 Données climatiques</span>
+            <span class="proj-stat">🏛 Aide à la décision</span>
+          </div>
+        </div>
+        <div class="proj-actions">
+          <a href="https://github.com/diakaliacoulibaly/Paludisme-analysis" target="_blank" class="proj-link" onclick="event.stopPropagation()">GitHub →</a>
+          <button class="proj-toggle" id="t4">+</button>
+        </div>
+      </div>
+      <div class="proj-detail" id="p4">
+        <div class="detail-block">
+          <h4>Problème identifié</h4>
+          <p>Le paludisme reste une maladie majeure en Afrique avec des conséquences sanitaires et économiques importantes. Les décideurs ont besoin d'outils clairs pour suivre son évolution et évaluer l'efficacité des campagnes de prévention.</p>
+        </div>
+        <div class="detail-block">
+          <h4>Données utilisées</h4>
+          <p>Statistiques de santé publique (OMS, ministères de la santé), enquêtes locales, données hospitalières sur les cas de paludisme, données climatiques (pluviométrie, température).</p>
+        </div>
+        <div class="detail-block">
+          <h4>Outils & technologies</h4>
+          <p>Python (Pandas, Matplotlib, Seaborn) pour l'analyse et la visualisation. Power BI / Tableau pour les dashboards interactifs. SQL pour la gestion des bases de données de santé.</p>
+        </div>
+        <div class="detail-block">
+          <h4>Résultats attendus</h4>
+          <p>Tableau de bord interactif sur l'évolution des cas par région et période, visualisations reliant facteurs climatiques et variations de la maladie, outil d'aide à la décision pour le ciblage des campagnes de prévention.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <a href="index.html" class="logo">DC<span style="color:var(--accent)">.</span></a>
+    <span>© 2025 COULIBALY Diakalia · Data Analyste</span>
+    <span>Bobo-Dioulasso, Burkina Faso</span>
+  </footer>
+</div>
+
+<script>
+function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+function toggleProj(detailId, btnId) {
+  const detail = document.getElementById(detailId);
+  const btn = document.getElementById(btnId);
+  detail.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À propos — COULIBALY Diakalia</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.about-body { padding: 56px 6vw 0; }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 72px;
+  align-items: start;
+  margin-bottom: 80px;
+}
+.about-text p { color: var(--muted); font-weight: 300; margin-bottom: 18px; line-height: 1.8; }
+.about-text p strong { color: var(--text); font-weight: 500; }
+
+/* Timeline */
+.timeline-title-row { margin-bottom: 28px; }
+.timeline-title-row h2 { margin-bottom: 0; font-size: 1.5rem; }
+.timeline { display: flex; flex-direction: column; }
+.tl-item {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 36px;
+  position: relative;
+}
+.tl-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 16px; top: 34px; bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+.tl-dot {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: var(--accent);
+  flex-shrink: 0;
+}
+.tl-body {}
+.tl-date { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.tl-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+.tl-sub { font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+/* Motivations */
+.motiv-section { margin-bottom: 72px; }
+.motiv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; }
+.motiv-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.motiv-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+.motiv-icon { font-size: 24px; margin-bottom: 14px; display: block; }
+.motiv-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.motiv-card p { font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+/* Objectives */
+.obj-section { margin-bottom: 72px; }
+.obj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 32px; }
+.obj-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.obj-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+.obj-horizon {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.obj-card h3 { font-size: 15px; margin-bottom: 10px; }
+.obj-card p { font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.6; }
+
+/* CV banner */
+.cv-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: rgba(0,229,176,0.05);
+  border: 1px solid rgba(0,229,176,0.18);
+  border-radius: 10px;
+  padding: 36px 40px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+.cv-bar h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.cv-bar p { color: var(--muted); font-size: 14px; font-weight: 300; }
+
+@media(max-width:768px){
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .obj-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">DC<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="about.html" class="active">À propos</a></li>
+    <li><a href="skills.html">Compétences</a></li>
+    <li><a href="projects.html">Projets</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Me contacter →</a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Accueil</a>
+  <a href="about.html" class="active">À propos</a>
+  <a href="skills.html">Compétences</a>
+  <a href="projects.html">Projets</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="section-label">À propos</div>
+    <h1>Mon histoire,<br>mes ambitions</h1>
+  </div>
+
+  <div class="about-body">
+
+    <!-- Parcours + Timeline -->
+    <div class="about-grid">
+      <div class="reveal">
+        <h2 style="margin-bottom:24px;">Parcours académique<br>& professionnel</h2>
+        <div class="about-text">
+          <p>J'ai débuté mes études à l'<strong>École Supérieure d'Informatique (ESI)</strong>, où j'ai réalisé mon premier site vitrine pour l'école. À la suite d'un parcours personnel, j'ai choisi de poursuivre dans un domaine plus proche de ma passion : la statistique et l'informatique à l'<strong>Université Privée Baba Coulibaly (UBC, ex-ISFP)</strong>.</p>
+          <p>Dès ma première année à l'UBC, j'ai développé <strong>Pharmafunder</strong>, une plateforme destinée à faciliter l'accès aux produits pharmaceutiques pour la ville. Ce projet m'a permis de mettre en pratique mes compétences en développement et de répondre à un besoin concret.</p>
+          <p>Depuis, j'ai multiplié les projets en data science, analyse de données et machine learning. Mon objectif est de devenir un data analyste reconnu, capable de contribuer à des projets d'envergure internationale, en visant des grandes écoles spécialisées comme Paris-Saclay.</p>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.12s">
+        <div class="timeline-title-row">
+          <div class="section-label">Chronologie</div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">01</div>
+            <div class="tl-body">
+              <div class="tl-date">Début du parcours</div>
+              <div class="tl-name">École Supérieure d'Informatique — ESI</div>
+              <div class="tl-sub">Formation initiale en informatique. Création du premier site vitrine institutionnel.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">02</div>
+            <div class="tl-body">
+              <div class="tl-date">Réorientation passion</div>
+              <div class="tl-name">Université Privée Baba Coulibaly — UBC</div>
+              <div class="tl-sub">Statistique & Informatique. Développement de Pharmafunder dès la 1ère année.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">03</div>
+            <div class="tl-body">
+              <div class="tl-date">Spécialisation data</div>
+              <div class="tl-name">Projets Data Science</div>
+              <div class="tl-sub">Machine Learning, visualisation, analyse de données — portfolio en construction active.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">→</div>
+            <div class="tl-body">
+              <div class="tl-date">Objectif</div>
+              <div class="tl-name">Grande école spécialisée data</div>
+              <div class="tl-sub">Paris-Saclay, bourses Eiffel / DAAD — ambition de projets à envergure internationale.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Motivations -->
+    <div class="motiv-section">
+      <div class="section-label">Ce qui me motive</div>
+      <h2 style="margin-bottom:0;">Mes moteurs au quotidien</h2>
+      <div class="motiv-grid">
+        <div class="motiv-card reveal">
+          <span class="motiv-icon">🎯</span>
+          <h3>Donner du sens aux données</h3>
+          <p>Transformer des chiffres bruts en décisions concrètes et utiles pour les organisations et les personnes.</p>
+        </div>
+        <div class="motiv-card reveal" style="transition-delay:0.08s">
+          <span class="motiv-icon">💡</span>
+          <h3>Solutions à impact social</h3>
+          <p>Créer des outils innovants qui répondent à des besoins réels, comme Pharmafunder ou l'analyse du paludisme.</p>
+        </div>
+        <div class="motiv-card reveal" style="transition-delay:0.16s">
+          <span class="motiv-icon">📚</span>
+          <h3>Apprentissage continu</h3>
+          <p>La data évolue en permanence. J'aime suivre les nouvelles méthodes, outils et paradigmes du domaine.</p>
+        </div>
+        <div class="motiv-card reveal" style="transition-delay:0.24s">
+          <span class="motiv-icon">🌍</span>
+          <h3>Ambition internationale</h3>
+          <p>Contribuer à des projets mondiaux, apporter ma vision africaine et mon expertise dans des équipes multiculturelles.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Objectifs -->
+    <div class="obj-section">
+      <div class="section-label">Vision</div>
+      <h2 style="margin-bottom:0;">Objectifs de carrière</h2>
+      <div class="obj-grid">
+        <div class="obj-card reveal">
+          <div class="obj-horizon">Court terme</div>
+          <h3>Portfolio & compétences</h3>
+          <p>Continuer à développer mon portfolio de projets en data science, explorer des problématiques variées et perfectionner mes outils d'analyse et de visualisation.</p>
+        </div>
+        <div class="obj-card reveal" style="transition-delay:0.1s">
+          <div class="obj-horizon">Moyen terme</div>
+          <h3>Grande école spécialisée</h3>
+          <p>Intégrer une grande école dans la data comme Paris-Saclay pour approfondir mes connaissances et collaborer avec des experts du domaine international.</p>
+        </div>
+        <div class="obj-card reveal" style="transition-delay:0.2s">
+          <div class="obj-horizon">Long terme</div>
+          <h3>Data analyst international</h3>
+          <p>Contribuer à des projets d'envergure mondiale, construire des solutions innovantes en data et partager mon expertise avec la communauté.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CV Banner -->
+    <div class="cv-bar reveal">
+      <div>
+        <h3>Télécharger mon CV</h3>
+        <p>Retrouvez mon parcours complet, mes compétences et mes réalisations en un seul document.</p>
+      </div>
+      <a href="mailto:diakaliacoulibaly555@gmail.com?subject=Demande%20de%20CV%20Diakalia%20Coulibaly" class="btn-primary">Demander mon CV →</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <a href="index.html" class="logo">DC<span style="color:var(--accent)">.</span></a>
+    <span>© 2025 COULIBALY Diakalia · Data Analyste</span>
+    <span>Bobo-Dioulasso, Burkina Faso</span>
+  </footer>
+</div>
+
+<script>
+function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — COULIBALY Diakalia</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.contact-body { padding: 56px 6vw 0; }
+.contact-intro { color: var(--muted); font-weight: 300; max-width: 560px; margin-bottom: 56px; line-height: 1.8; }
+
+/* Contact grid */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+  margin-bottom: 72px;
+  align-items: start;
+}
+
+/* Contact info */
+.contact-links { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+.contact-link {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 22px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none; color: var(--text);
+  transition: all 0.2s;
+}
+.contact-link:hover { border-color: var(--border-hover); transform: translateX(4px); }
+.c-icon {
+  width: 40px; height: 40px; border-radius: 8px;
+  background: rgba(0,229,176,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0; font-weight: 700;
+  color: var(--accent);
+}
+.c-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.c-value { font-size: 13px; font-weight: 500; }
+
+.avail-card {
+  background: rgba(0,229,176,0.05);
+  border: 1px solid rgba(0,229,176,0.18);
+  border-radius: 8px;
+  padding: 22px 24px;
+  display: flex; align-items: center; gap: 14px;
+}
+.avail-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  animation: blink2 2.5s infinite;
+}
+@keyframes blink2 { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.avail-text { font-size: 13px; color: var(--muted); }
+.avail-text strong { color: var(--accent); }
+
+/* Form */
+.contact-form { display: flex; flex-direction: column; gap: 18px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-label {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+}
+.form-input, .form-textarea {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 13px 16px;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: none;
+  width: 100%;
+}
+.form-input:focus, .form-textarea:focus {
+  outline: none;
+  border-color: rgba(0,229,176,0.45);
+  box-shadow: 0 0 0 3px rgba(0,229,176,0.08);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(240,242,255,0.2); }
+.form-select {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 13px 16px;
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  appearance: none;
+  cursor: pointer;
+}
+.form-select option { background: var(--card); }
+.send-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 13px; letter-spacing: 0.08em;
+  color: var(--bg); background: var(--accent);
+  padding: 16px 28px; border-radius: 6px;
+  border: none; cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+.send-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,229,176,0.28); }
+
+/* CV Banner */
+.cv-banner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 36px 42px;
+  margin-bottom: 72px;
+  flex-wrap: wrap;
+}
+.cv-banner h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.cv-banner p { font-size: 13px; color: var(--muted); font-weight: 300; }
+
+/* Testimonials */
+.testi-section { margin-bottom: 72px; }
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 32px; }
+.testi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.testi-card:hover { border-color: rgba(0,229,176,0.2); }
+.quote-mark {
+  font-family: 'Syne', sans-serif;
+  font-size: 4.5rem; font-weight: 800;
+  color: var(--accent); opacity: 0.12;
+  position: absolute; top: 8px; left: 18px;
+  line-height: 1;
+}
+.testi-text { color: var(--muted); font-size: 14px; font-style: italic; margin-bottom: 22px; line-height: 1.7; position: relative; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(0,229,176,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 13px; color: var(--accent); flex-shrink: 0;
+}
+.testi-name { font-weight: 500; font-size: 13px; }
+.testi-role { font-size: 11px; color: var(--muted); }
+
+@media(max-width:768px){ .contact-grid{grid-template-columns:1fr;gap:40px} .form-row{grid-template-columns:1fr} .cv-banner{flex-direction:column} }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">DC<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="about.html">À propos</a></li>
+    <li><a href="skills.html">Compétences</a></li>
+    <li><a href="projects.html">Projets</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Me contacter →</a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Accueil</a>
+  <a href="about.html">À propos</a>
+  <a href="skills.html">Compétences</a>
+  <a href="projects.html">Projets</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html" class="active">Contact</a>
+</div>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="section-label">Contact</div>
+    <h1>Travaillons<br>ensemble</h1>
+  </div>
+
+  <div class="contact-body">
+    <p class="contact-intro reveal">
+      Je suis toujours ouvert aux échanges, aux collaborations et aux opportunités dans le domaine de la data. N'hésitez pas à me contacter pour discuter d'un projet, d'une mission ou simplement pour échanger.
+    </p>
+
+    <div class="contact-grid">
+
+      <!-- LEFT: Info -->
+      <div class="reveal">
+        <div class="section-label" style="margin-bottom:20px;">Coordonnées</div>
+        <div class="contact-links">
+          <a href="mailto:diakaliacoulibaly555@gmail.com" class="contact-link">
+            <div class="c-icon">✉</div>
+            <div>
+              <div class="c-label">Email</div>
+              <div class="c-value">diakaliacoulibaly555@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/diakalia-coulibaly-45073b348" target="_blank" class="contact-link">
+            <div class="c-icon" style="font-family:'Syne',sans-serif;font-size:13px;">in</div>
+            <div>
+              <div class="c-label">LinkedIn</div>
+              <div class="c-value">Diakalia Coulibaly</div>
+            </div>
+          </a>
+          <a href="https://github.com/diakaliacoulibaly" target="_blank" class="contact-link">
+            <div class="c-icon">⌥</div>
+            <div>
+              <div class="c-label">GitHub</div>
+              <div class="c-value">diakaliacoulibaly</div>
+            </div>
+          </a>
+          <div class="contact-link" style="cursor:default;">
+            <div class="c-icon">📍</div>
+            <div>
+              <div class="c-label">Localisation</div>
+              <div class="c-value">Bobo-Dioulasso, Burkina Faso</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="avail-card">
+          <div class="avail-dot"></div>
+          <div class="avail-text">
+            Actuellement <strong>disponible</strong> pour des collaborations, missions freelance et opportunités data.
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="reveal" style="transition-delay:0.12s">
+        <div class="section-label" style="margin-bottom:20px;">Envoyez un message</div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Prénom</label>
+              <input type="text" class="form-input" placeholder="Jean">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nom</label>
+              <input type="text" class="form-input" placeholder="Dupont">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="jean.dupont@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sujet</label>
+            <select class="form-select">
+              <option>Collaboration sur un projet data</option>
+              <option>Mission freelance</option>
+              <option>Opportunité d'emploi</option>
+              <option>Échange autour de la data</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" rows="5" placeholder="Bonjour Diakalia, je vous contacte pour..."></textarea>
+          </div>
+          <button class="send-btn" onclick="handleSend()">
+            <span>Envoyer le message</span>
+            <span>→</span>
+          </button>
+          <p id="form-feedback" style="font-size:13px;color:var(--accent);text-align:center;display:none;">
+            ✓ Message envoyé ! Je vous répondrai rapidement.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CV Banner -->
+    <div class="cv-banner reveal">
+      <div>
+        <h3>Télécharger mon CV</h3>
+        <p>Retrouvez mon parcours complet, mes compétences et mes réalisations en un document PDF.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="mailto:diakaliacoulibaly555@gmail.com?subject=Demande%20de%20CV%20-%20COULIBALY%20Diakalia" class="btn-primary">Demander mon CV →</a>
+        <a href="about.html" class="btn-outline">Mon parcours</a>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="testi-section">
+      <div class="section-label">Témoignages</div>
+      <h2 style="margin-bottom:0;">Ce qu'on dit de mon travail</h2>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="quote-mark">"</div>
+          <p class="testi-text">Diakalia a su concevoir une plateforme répondant réellement à un besoin local. Son sens des données et son approche orientée impact sont remarquables pour un profil à ce niveau d'études.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MC</div>
+            <div>
+              <div class="testi-name">Moussa C.</div>
+              <div class="testi-role">Responsable pharmacie, Bobo-Dioulasso</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:0.1s">
+          <div class="quote-mark">"</div>
+          <p class="testi-text">Un étudiant rigoureux, curieux et passionné par la data. Ses visualisations et analyses sont claires et bien structurées. Un bel avenir dans ce domaine.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">AF</div>
+            <div>
+              <div class="testi-name">Dr. Aminata F.</div>
+              <div class="testi-role">Enseignante, UBC</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:0.2s">
+          <div class="quote-mark">"</div>
+          <p class="testi-text">Diakalia maîtrise bien les outils de la data science et sait vulgariser des résultats complexes. Son portfolio témoigne d'une vraie progression et d'une motivation sincère.</p>
+          <div class="testi-author">
+            <div class="testi-avatar">BT</div>
+            <div>
+              <div class="testi-name">Bassirou T.</div>
+              <div class="testi-role">Développeur senior, Ouagadougou</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <a href="index.html" class="logo">DC<span style="color:var(--accent)">.</span></a>
+    <span>© 2025 COULIBALY Diakalia · Data Analyste</span>
+    <span>Bobo-Dioulasso, Burkina Faso</span>
+  </footer>
+</div>
+
+<script>
+function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+function handleSend() {
+  const fb = document.getElementById('form-feedback');
+  fb.style.display = 'block';
+  setTimeout(() => fb.style.display = 'none', 5000);
+}
+</script>
+</body>
+</html>

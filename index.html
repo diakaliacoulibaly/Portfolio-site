@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COULIBALY Diakalia — Data Analyste</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      #hero {
+        min-height: calc(100vh - 80px);
+        display: flex;
+        align-items: center;
+        padding: 60px 6vw 80px;
+        position: relative;
+      }
+      .hero-content {
+        max-width: 760px;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        color: var(--accent);
+        text-transform: uppercase;
+        border: 1px solid rgba(0, 229, 176, 0.25);
+        padding: 6px 14px;
+        border-radius: 2px;
+        margin-bottom: 32px;
+        animation: fadeUp 0.6s ease both;
+      }
+      .hero-badge::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        animation: blink 2s infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.2;
+        }
+      }
+      .hero-name {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(3.5rem, 8vw, 7rem);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        animation: fadeUp 0.6s 0.1s ease both;
+      }
+      .hero-name .line2 {
+        color: var(--accent);
+      }
+      .hero-title {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+        font-weight: 600;
+        color: var(--muted);
+        margin-top: 12px;
+        animation: fadeUp 0.6s 0.2s ease both;
+        letter-spacing: 0.02em;
+      }
+      .hero-desc {
+        font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+        color: var(--muted);
+        max-width: 540px;
+        margin: 24px 0 40px;
+        font-weight: 300;
+        animation: fadeUp 0.6s 0.3s ease both;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        animation: fadeUp 0.6s 0.4s ease both;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 0;
+        margin-top: 72px;
+        animation: fadeUp 0.6s 0.5s ease both;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        width: fit-content;
+      }
+      .stat {
+        padding: 20px 36px;
+        border-right: 1px solid var(--border);
+      }
+      .stat:last-child {
+        border-right: none;
+      }
+      .stat-num {
+        font-family: "Syne", sans-serif;
+        font-size: 2.4rem;
+        font-weight: 800;
+        color: var(--accent);
+        display: block;
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        text-transform: uppercase;
+        display: block;
+        margin-top: 5px;
+      }
+
+      /* Floating orb */
+      .hero-orb {
+        position: absolute;
+        right: 5vw;
+        top: 50%;
+        transform: translateY(-50%);
+        width: clamp(260px, 38vw, 500px);
+        height: clamp(260px, 38vw, 500px);
+        pointer-events: none;
+        animation: fadeIn 1.2s 0.5s ease both;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Quick nav cards */
+      .quick-nav {
+        padding: 0 6vw 80px;
+        position: relative;
+        z-index: 1;
+      }
+      .quick-nav-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+      }
+      .quick-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 24px;
+        text-decoration: none;
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s,
+          background 0.2s;
+      }
+      .quick-card:hover {
+        border-color: var(--border-hover);
+        transform: translateY(-4px);
+        background: var(--surface);
+      }
+      .quick-icon {
+        font-size: 22px;
+      }
+      .quick-label {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .quick-sub {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 300;
+      }
+      .quick-arrow {
+        font-size: 18px;
+        color: var(--accent);
+        margin-top: auto;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (max-width: 768px) {
+        .hero-orb {
+          display: none;
+        }
+        .hero-stats {
+          flex-direction: column;
+          width: 100%;
+        }
+        .stat {
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+        .stat:last-child {
+          border-bottom: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="logo">DC<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Accueil</a></li>
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="skills.html">Compétences</a></li>
+        <li><a href="projects.html">Projets</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">Me contacter →</a>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="active">Accueil</a>
+      <a href="about.html">À propos</a>
+      <a href="skills.html">Compétences</a>
+      <a href="projects.html">Projets</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.html">Contact</a>
+      <a
+        href="contact.html"
+        class="btn-primary"
+        style="width: fit-content; margin-top: 8px"
+        >Me contacter →</a
+      >
+    </div>
+
+    <div class="page-wrap">
+      <section id="hero">
+        <div class="hero-content">
+          <div class="hero-badge">Disponible pour collaboration</div>
+          <div class="hero-name">
+            <span class="line1">COULIBALY</span><br />
+            <span class="line2">Diakalia</span>
+          </div>
+          <div class="hero-title">Data Analyste</div>
+          <p class="hero-desc">
+            Passionné par l'analyse de données, la visualisation et la prise de
+            décision basée sur les données. J'aide les entreprises à transformer
+            leurs données en insights utiles.
+          </p>
+          <div class="hero-actions">
+            <a href="projects.html" class="btn-primary">Voir mes projets →</a>
+            <a href="about.html" class="btn-outline">À propos de moi</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-num" data-count="4">0</span>
+              <span class="stat-label">Projets réalisés</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" data-count="9">0</span>
+              <span class="stat-label">Langages maîtrisés</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" data-count="3">0</span>
+              <span class="stat-label">Années d'expérience</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative SVG -->
+        <svg
+          class="hero-orb"
+          viewBox="0 0 500 500"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <circle
+            cx="250"
+            cy="250"
+            r="220"
+            stroke="#00e5b0"
+            stroke-width="0.6"
+            opacity="0.4"
+          />
+          <circle
+            cx="250"
+            cy="250"
+            r="160"
+            stroke="#00e5b0"
+            stroke-width="0.6"
+            opacity="0.3"
+          />
+          <circle
+            cx="250"
+            cy="250"
+            r="95"
+            stroke="#00e5b0"
+            stroke-width="0.6"
+            opacity="0.25"
+          />
+          <line
+            x1="30"
+            y1="250"
+            x2="470"
+            y2="250"
+            stroke="#00e5b0"
+            stroke-width="0.5"
+            opacity="0.3"
+          />
+          <line
+            x1="250"
+            y1="30"
+            x2="250"
+            y2="470"
+            stroke="#00e5b0"
+            stroke-width="0.5"
+            opacity="0.3"
+          />
+          <line
+            x1="94"
+            y1="94"
+            x2="406"
+            y2="406"
+            stroke="#00e5b0"
+            stroke-width="0.5"
+            opacity="0.2"
+          />
+          <line
+            x1="406"
+            y1="94"
+            x2="94"
+            y2="406"
+            stroke="#00e5b0"
+            stroke-width="0.5"
+            opacity="0.2"
+          />
+          <circle cx="250" cy="250" r="10" fill="#00e5b0" opacity="0.9" />
+          <circle cx="250" cy="90" r="5" fill="#00e5b0" opacity="0.7" />
+          <circle cx="250" cy="410" r="5" fill="#00e5b0" opacity="0.7" />
+          <circle cx="90" cy="250" r="5" fill="#00e5b0" opacity="0.7" />
+          <circle cx="410" cy="250" r="5" fill="#00e5b0" opacity="0.7" />
+          <circle cx="140" cy="140" r="4" fill="#0057ff" opacity="0.7" />
+          <circle cx="360" cy="360" r="4" fill="#0057ff" opacity="0.7" />
+          <circle cx="360" cy="140" r="4" fill="#0057ff" opacity="0.7" />
+          <circle cx="140" cy="360" r="4" fill="#0057ff" opacity="0.7" />
+          <!-- Mini bar chart -->
+          <rect
+            x="175"
+            y="310"
+            width="16"
+            height="50"
+            fill="#00e5b0"
+            opacity="0.35"
+            rx="2"
+          />
+          <rect
+            x="197"
+            y="295"
+            width="16"
+            height="65"
+            fill="#00e5b0"
+            opacity="0.45"
+            rx="2"
+          />
+          <rect
+            x="219"
+            y="275"
+            width="16"
+            height="85"
+            fill="#00e5b0"
+            opacity="0.65"
+            rx="2"
+          />
+          <rect
+            x="241"
+            y="290"
+            width="16"
+            height="70"
+            fill="#00e5b0"
+            opacity="0.45"
+            rx="2"
+          />
+          <rect
+            x="263"
+            y="280"
+            width="16"
+            height="80"
+            fill="#00e5b0"
+            opacity="0.55"
+            rx="2"
+          />
+          <rect
+            x="285"
+            y="262"
+            width="16"
+            height="98"
+            fill="#00e5b0"
+            opacity="0.4"
+            rx="2"
+          />
+          <!-- Line on top -->
+          <polyline
+            points="183,310 205,295 227,275 249,290 271,280 293,262"
+            stroke="#00e5b0"
+            stroke-width="1.5"
+            fill="none"
+            opacity="0.6"
+          />
+        </svg>
+      </section>
+
+      <!-- Quick nav section -->
+      <div class="quick-nav">
+        <div class="quick-nav-grid">
+          <a href="about.html" class="quick-card reveal">
+            <div class="quick-icon">👤</div>
+            <div class="quick-label">À propos</div>
+            <div class="quick-sub">
+              Parcours, motivations et objectifs de carrière
+            </div>
+            <div class="quick-arrow">→</div>
+          </a>
+          <a
+            href="skills.html"
+            class="quick-card reveal"
+            style="transition-delay: 0.08s"
+          >
+            <div class="quick-icon">⌨️</div>
+            <div class="quick-label">Compétences</div>
+            <div class="quick-sub">
+              Langages, outils et domaines d'expertise
+            </div>
+            <div class="quick-arrow">→</div>
+          </a>
+          <a
+            href="projects.html"
+            class="quick-card reveal"
+            style="transition-delay: 0.16s"
+          >
+            <div class="quick-icon">🗂</div>
+            <div class="quick-label">Projets</div>
+            <div class="quick-sub">
+              4 réalisations concrètes avec données et résultats
+            </div>
+            <div class="quick-arrow">→</div>
+          </a>
+          <a
+            href="portfolio.html"
+            class="quick-card reveal"
+            style="transition-delay: 0.24s"
+          >
+            <div class="quick-icon">📊</div>
+            <div class="quick-label">Portfolio</div>
+            <div class="quick-sub">
+              Visualisations, dashboards et graphiques interactifs
+            </div>
+            <div class="quick-arrow">→</div>
+          </a>
+          <a
+            href="contact.html"
+            class="quick-card reveal"
+            style="transition-delay: 0.32s"
+          >
+            <div class="quick-icon">✉</div>
+            <div class="quick-label">Contact</div>
+            <div class="quick-sub">
+              Collaborations, opportunités et échanges
+            </div>
+            <div class="quick-arrow">→</div>
+          </a>
+        </div>
+      </div>
+
+      <footer>
+        <a href="index.html" class="logo"
+          >DC<span style="color: var(--accent)">.</span></a
+        >
+        <span>© 2025 COULIBALY Diakalia · Data Analyste</span>
+        <span>Bobo-Dioulasso, Burkina Faso</span>
+      </footer>
+    </div>
+
+    <script>
+      function toggleMenu() {
+        document.getElementById("mobileMenu").classList.toggle("open");
+      }
+      const obs = new IntersectionObserver(
+        (e) =>
+          e.forEach(
+            (x) => x.isIntersecting && x.target.classList.add("visible"),
+          ),
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+
+      // Animated counters
+      function animCount(el) {
+        const target = parseInt(el.dataset.count);
+        let start,
+          dur = 1400;
+        const step = (ts) => {
+          if (!start) start = ts;
+          const p = Math.min((ts - start) / dur, 1);
+          el.textContent = Math.floor(p * target) + (p >= 1 ? "+" : "");
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+      const cObs = new IntersectionObserver((e) =>
+        e.forEach((x) => {
+          if (x.isIntersecting) {
+            animCount(x.target);
+            cObs.unobserve(x.target);
+          }
+        }),
+      );
+      document
+        .querySelectorAll("[data-count]")
+        .forEach((el) => cObs.observe(el));
+    </script>
+  </body>
+</html>

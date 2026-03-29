@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compétences — COULIBALY Diakalia</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.skills-body { padding: 56px 6vw 0; }
+.skills-intro { color: var(--muted); font-weight: 300; max-width: 600px; margin-bottom: 56px; line-height: 1.8; }
+
+/* Main skills grid */
+.skills-section { margin-bottom: 64px; }
+.skills-section h2 { margin-bottom: 28px; font-size: 1.6rem; }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+
+.skill-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.skill-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+.sk-icon { font-size: 26px; margin-bottom: 16px; display: block; }
+.sk-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.sk-head h3 { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.sk-count { font-size: 11px; color: var(--muted); }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Proficiency bars */
+.proficiency { margin-bottom: 64px; }
+.proficiency h2 { margin-bottom: 32px; font-size: 1.6rem; }
+.prof-list { display: flex; flex-direction: column; gap: 18px; max-width: 700px; }
+.prof-item { display: grid; grid-template-columns: 140px 1fr 36px; align-items: center; gap: 16px; }
+.prof-name { font-size: 13px; font-weight: 500; }
+.prof-bar { height: 4px; background: var(--faint); border-radius: 2px; overflow: hidden; }
+.prof-fill { height: 100%; background: var(--accent); border-radius: 2px; width: 0; transition: width 1.2s cubic-bezier(0.22,1,0.36,1); }
+.prof-pct { font-size: 12px; color: var(--muted); text-align: right; }
+
+/* Tools logos grid */
+.tools-section { margin-bottom: 64px; }
+.tools-section h2 { margin-bottom: 28px; font-size: 1.6rem; }
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+.tool-chip {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px 12px;
+  text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.tool-chip:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+.tool-chip .tc-icon { font-size: 20px; display: block; margin-bottom: 8px; }
+.tool-chip .tc-name { font-size: 12px; font-weight: 500; color: var(--muted); }
+
+/* Domains */
+.domains { margin-bottom: 64px; }
+.domains h2 { margin-bottom: 28px; font-size: 1.6rem; }
+.domains-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.dom-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.dom-card:hover { border-color: var(--border-hover); }
+.dom-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--faint);
+  position: absolute;
+  right: 16px; top: 8px;
+  line-height: 1;
+}
+.dom-card h3 { font-size: 14px; margin-bottom: 8px; position: relative; }
+.dom-card p { font-size: 12px; color: var(--muted); font-weight: 300; position: relative; line-height: 1.6; }
+
+@media(max-width:600px){ .prof-item { grid-template-columns: 100px 1fr 32px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">DC<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="about.html">À propos</a></li>
+    <li><a href="skills.html" class="active">Compétences</a></li>
+    <li><a href="projects.html">Projets</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Me contacter →</a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Accueil</a>
+  <a href="about.html">À propos</a>
+  <a href="skills.html" class="active">Compétences</a>
+  <a href="projects.html">Projets</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="section-label">Compétences</div>
+    <h1>Outils, langages<br>& expertises</h1>
+  </div>
+
+  <div class="skills-body">
+    <p class="skills-intro reveal">
+      Un large spectre de compétences techniques acquises à travers des projets concrets — de l'analyse exploratoire à la visualisation interactive, du développement web à la gestion de bases de données.
+    </p>
+
+    <!-- Langages & outils categories -->
+    <div class="skills-section">
+      <div class="section-label">Catégories</div>
+      <h2>Langages & environnements</h2>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <span class="sk-icon">📊</span>
+          <div class="sk-head"><h3>Data & Analyse</h3><span class="sk-count">5 outils</span></div>
+          <div class="skill-tags">
+            <span class="tag featured">Python</span>
+            <span class="tag featured">SQL</span>
+            <span class="tag featured">R</span>
+            <span class="tag">SPSS</span>
+            <span class="tag">VBA</span>
+          </div>
+        </div>
+        <div class="skill-card reveal" style="transition-delay:0.08s">
+          <span class="sk-icon">🌐</span>
+          <div class="sk-head"><h3>Développement web</h3><span class="sk-count">5 langages</span></div>
+          <div class="skill-tags">
+            <span class="tag featured">JavaScript</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">PHP</span>
+            <span class="tag">Java</span>
+          </div>
+        </div>
+        <div class="skill-card reveal" style="transition-delay:0.16s">
+          <span class="sk-icon">⚙️</span>
+          <div class="sk-head"><h3>Systèmes & bas niveau</h3><span class="sk-count">2 langages</span></div>
+          <div class="skill-tags">
+            <span class="tag">C</span>
+            <span class="tag">C++</span>
+          </div>
+        </div>
+        <div class="skill-card reveal" style="transition-delay:0.24s">
+          <span class="sk-icon">🗄️</span>
+          <div class="sk-head"><h3>Bases de données</h3><span class="sk-count">4 SGBD</span></div>
+          <div class="skill-tags">
+            <span class="tag featured">MySQL</span>
+            <span class="tag featured">PostgreSQL</span>
+            <span class="tag">Oracle DB</span>
+            <span class="tag">SQL Server</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Proficiency bars -->
+    <div class="proficiency">
+      <div class="section-label">Niveau</div>
+      <h2>Maîtrise des principaux outils</h2>
+      <div class="prof-list">
+        <div class="prof-item reveal" data-pct="85">
+          <span class="prof-name">Python</span>
+          <div class="prof-bar"><div class="prof-fill"></div></div>
+          <span class="prof-pct">85%</span>
+        </div>
+        <div class="prof-item reveal" data-pct="80" style="transition-delay:0.06s">
+          <span class="prof-name">SQL</span>
+          <div class="prof-bar"><div class="prof-fill"></div></div>
+          <span class="prof-pct">80%</span>
+        </div>
+        <div class="prof-item reveal" data-pct="75" style="transition-delay:0.12s">
+          <span class="prof-name">Power BI</span>
+          <div class="prof-bar"><div class="prof-fill"></div></div>
+          <span class="prof-pct">75%</span>
+        </div>
+        <div class="prof-item reveal" data-pct="70" style="transition-delay:0.18s">
+          <span class="prof-name">Excel / VBA</span>
+          <div class="prof-bar"><div class="prof-fill"></div></div>
+          <span class="prof-pct">70%</span>
+        </div>
+        <div class="prof-item reveal" data-pct="65" style="transition-delay:0.24s">
+          <span class="prof-name">R</span>
+          <div class="prof-bar"><div class="prof-fill"></div></div>
+          <span class="prof-pct">65%</span>
+        </div>
+        <div class="prof-item reveal" data-pct="72" style="transition-delay:0.30s">
+          <span class="prof-name">JavaScript / PHP</span>
+          <div class="prof-bar"><div class="prof-fill"></div></div>
+          <span class="prof-pct">72%</span>
+        </div>
+        <div class="prof-item reveal" data-pct="60" style="transition-delay:0.36s">
+          <span class="prof-name">Tableau</span>
+          <div class="prof-bar"><div class="prof-fill"></div></div>
+          <span class="prof-pct">60%</span>
+        </div>
+        <div class="prof-item reveal" data-pct="55" style="transition-delay:0.42s">
+          <span class="prof-name">Scikit-learn / ML</span>
+          <div class="prof-bar"><div class="prof-fill"></div></div>
+          <span class="prof-pct">55%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div class="tools-section">
+      <div class="section-label">Outils</div>
+      <h2>Environnement de travail</h2>
+      <div class="tools-grid">
+        <div class="tool-chip reveal"><span class="tc-icon">🐍</span><span class="tc-name">Python</span></div>
+        <div class="tool-chip reveal" style="transition-delay:0.04s"><span class="tc-icon">📊</span><span class="tc-name">Power BI</span></div>
+        <div class="tool-chip reveal" style="transition-delay:0.08s"><span class="tc-icon">📈</span><span class="tc-name">Tableau</span></div>
+        <div class="tool-chip reveal" style="transition-delay:0.12s"><span class="tc-icon">📋</span><span class="tc-name">Excel</span></div>
+        <div class="tool-chip reveal" style="transition-delay:0.16s"><span class="tc-icon">📦</span><span class="tc-name">Pandas</span></div>
+        <div class="tool-chip reveal" style="transition-delay:0.20s"><span class="tc-icon">🤖</span><span class="tc-name">Scikit-learn</span></div>
+        <div class="tool-chip reveal" style="transition-delay:0.24s"><span class="tc-icon">🗄️</span><span class="tc-name">MySQL</span></div>
+        <div class="tool-chip reveal" style="transition-delay:0.28s"><span class="tc-icon">📉</span><span class="tc-name">Matplotlib</span></div>
+        <div class="tool-chip reveal" style="transition-delay:0.32s"><span class="tc-icon">🌊</span><span class="tc-name">Seaborn</span></div>
+        <div class="tool-chip reveal" style="transition-delay:0.36s"><span class="tc-icon">📝</span><span class="tc-name">SPSS</span></div>
+        <div class="tool-chip reveal" style="transition-delay:0.40s"><span class="tc-icon">📱</span><span class="tc-name">KoboCollect</span></div>
+        <div class="tool-chip reveal" style="transition-delay:0.44s"><span class="tc-icon">⚙️</span><span class="tc-name">Git / GitHub</span></div>
+      </div>
+    </div>
+
+    <!-- Domains -->
+    <div class="domains">
+      <div class="section-label">Domaines</div>
+      <h2>Champs d'application</h2>
+      <div class="domains-grid">
+        <div class="dom-card reveal">
+          <div class="dom-num">01</div>
+          <h3>Analyse de données</h3>
+          <p>Exploration, nettoyage, transformation et interprétation de jeux de données complexes.</p>
+        </div>
+        <div class="dom-card reveal" style="transition-delay:0.08s">
+          <div class="dom-num">02</div>
+          <h3>Data Visualization</h3>
+          <p>Création de graphiques, tableaux de bord et dashboards interactifs pour la prise de décision.</p>
+        </div>
+        <div class="dom-card reveal" style="transition-delay:0.16s">
+          <div class="dom-num">03</div>
+          <h3>Machine Learning</h3>
+          <p>Modèles prédictifs, classification, régression avec Python et Scikit-learn.</p>
+        </div>
+        <div class="dom-card reveal" style="transition-delay:0.24s">
+          <div class="dom-num">04</div>
+          <h3>Administration BDD</h3>
+          <p>Conception, gestion et optimisation de bases de données relationnelles.</p>
+        </div>
+        <div class="dom-card reveal" style="transition-delay:0.32s">
+          <div class="dom-num">05</div>
+          <h3>Développement web</h3>
+          <p>Création d'applications web full-stack avec HTML, CSS, JS, PHP et MySQL.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <a href="index.html" class="logo">DC<span style="color:var(--accent)">.</span></a>
+    <span>© 2025 COULIBALY Diakalia · Data Analyste</span>
+    <span>Bobo-Dioulasso, Burkina Faso</span>
+  </footer>
+</div>
+
+<script>
+function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate proficiency bar
+      const pct = e.target.dataset.pct;
+      if (pct) {
+        const fill = e.target.querySelector('.prof-fill');
+        if (fill) setTimeout(() => fill.style.width = pct + '%', 100);
+      }
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

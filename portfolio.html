@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — COULIBALY Diakalia</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.port-body { padding: 56px 6vw 0; }
+.port-intro { color: var(--muted); font-weight: 300; max-width: 600px; margin-bottom: 56px; line-height: 1.8; }
+
+/* Filter tabs */
+.filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px; }
+.filter-btn {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 8px 18px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(0,229,176,0.06); }
+
+/* Viz cards */
+.viz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 64px; }
+.viz-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.viz-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+.viz-canvas-wrap { height: 220px; position: relative; padding: 20px; background: var(--bg); }
+.viz-info { padding: 20px 24px; border-top: 1px solid var(--border); }
+.viz-tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.viz-info h3 { font-size: 14px; margin-bottom: 6px; }
+.viz-info p { font-size: 12px; color: var(--muted); font-weight: 300; line-height: 1.5; }
+
+/* Wide chart */
+.wide-chart {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 32px;
+  margin-bottom: 20px;
+}
+.wide-chart h3 { font-size: 15px; margin-bottom: 6px; }
+.wide-chart .sub { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+.wide-canvas { height: 280px; position: relative; }
+
+/* GitHub CTA */
+.github-section {
+  background: rgba(0,229,176,0.04);
+  border: 1px solid rgba(0,229,176,0.15);
+  border-radius: 10px;
+  padding: 40px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+.github-section h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.github-section p { color: var(--muted); font-size: 14px; font-weight: 300; max-width: 480px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">DC<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="about.html">À propos</a></li>
+    <li><a href="skills.html">Compétences</a></li>
+    <li><a href="projects.html">Projets</a></li>
+    <li><a href="portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Me contacter →</a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Accueil</a>
+  <a href="about.html">À propos</a>
+  <a href="skills.html">Compétences</a>
+  <a href="projects.html">Projets</a>
+  <a href="portfolio.html" class="active">Portfolio</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="section-label">Portfolio visuel</div>
+    <h1>Visualisations<br>& dashboards</h1>
+  </div>
+
+  <div class="port-body">
+    <p class="port-intro reveal">
+      Ce portfolio présente des exemples de visualisations et de tableaux de bord conçus dans le cadre de mes projets. Chaque visuel illustre ma capacité à transformer des données complexes en outils clairs pour la décision.
+    </p>
+
+    <!-- Viz grid -->
+    <div class="section-label reveal">Exemples interactifs</div>
+    <div class="viz-grid" style="margin-top:24px;">
+
+      <div class="viz-card reveal">
+        <div class="viz-canvas-wrap">
+          <canvas id="c1"></canvas>
+        </div>
+        <div class="viz-info">
+          <div class="viz-tag">Analyse prédictive · Ventes</div>
+          <h3>Prévision des ventes mensuelles</h3>
+          <p>Données réelles vs prévisions avec intervalle de confiance — tendances par catégorie.</p>
+        </div>
+      </div>
+
+      <div class="viz-card reveal" style="transition-delay:0.08s">
+        <div class="viz-canvas-wrap">
+          <canvas id="c2"></canvas>
+        </div>
+        <div class="viz-info">
+          <div class="viz-tag">Santé publique · Paludisme</div>
+          <h3>Cas de paludisme par mois</h3>
+          <p>Distribution mensuelle des cas de paludisme avec corrélation pluviométrie (données fictives illustratives).</p>
+        </div>
+      </div>
+
+      <div class="viz-card reveal" style="transition-delay:0.16s">
+        <div class="viz-canvas-wrap">
+          <canvas id="c3"></canvas>
+        </div>
+        <div class="viz-info">
+          <div class="viz-tag">Répartition · Catégories</div>
+          <h3>Répartition par catégorie</h3>
+          <p>Visualisation de la distribution des produits pharmaceutiques par type de pharmacie.</p>
+        </div>
+      </div>
+
+      <div class="viz-card reveal" style="transition-delay:0.24s">
+        <div class="viz-canvas-wrap">
+          <canvas id="c4"></canvas>
+        </div>
+        <div class="viz-info">
+          <div class="viz-tag">Corrélation · Climatique</div>
+          <h3>Température vs cas de paludisme</h3>
+          <p>Nuage de points montrant la corrélation entre température moyenne et nombre de cas.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Wide chart -->
+    <div class="wide-chart reveal">
+      <h3>Dashboard : Évolution mensuelle des indicateurs clés</h3>
+      <p class="sub">Données fictives illustratives — comparaison ventes, stocks et commandes sur 12 mois</p>
+      <div class="wide-canvas">
+        <canvas id="c5"></canvas>
+      </div>
+    </div>
+
+    <!-- GitHub CTA -->
+    <div class="github-section reveal">
+      <div>
+        <h3>Voir tous mes projets sur GitHub</h3>
+        <p>Notebooks Jupyter, scripts Python, dashboards Power BI et projets data science complets disponibles sur mon profil GitHub.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="https://github.com/diakaliacoulibaly" target="_blank" class="btn-primary">Voir GitHub →</a>
+        <a href="projects.html" class="btn-outline">Voir les projets</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <a href="index.html" class="logo">DC<span style="color:var(--accent)">.</span></a>
+    <span>© 2025 COULIBALY Diakalia · Data Analyste</span>
+    <span>Bobo-Dioulasso, Burkina Faso</span>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+const obs = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('visible')), {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+const defaults = {
+  responsive: true, maintainAspectRatio: false,
+  plugins: { legend: { display: false } },
+  scales: {
+    x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#555', font: { size: 10 } } },
+    y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#555', font: { size: 10 } } }
+  }
+};
+
+// C1 - Sales line
+new Chart(document.getElementById('c1'), {
+  type: 'line',
+  data: {
+    labels: ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'],
+    datasets: [
+      { label:'Réel', data:[42,48,51,46,55,60,58,63,null,null,null,null], borderColor:'#00e5b0', backgroundColor:'rgba(0,229,176,0.1)', fill:true, tension:0.4, pointRadius:3, borderWidth:2 },
+      { label:'Prévu', data:[null,null,null,null,null,null,null,63,68,72,69,76], borderColor:'#0057ff', backgroundColor:'rgba(0,87,255,0.07)', fill:true, tension:0.4, pointRadius:3, borderWidth:2, borderDash:[5,3] }
+    ]
+  },
+  options: { ...defaults }
+});
+
+// C2 - Health bar
+new Chart(document.getElementById('c2'), {
+  type: 'bar',
+  data: {
+    labels: ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'],
+    datasets: [
+      { label:'Cas', data:[120,105,98,85,92,130,185,210,195,160,140,110], backgroundColor:'rgba(0,229,176,0.45)', borderColor:'#00e5b0', borderWidth:1, borderRadius:2 },
+      { label:'Pluies', data:[20,15,10,8,12,30,55,70,65,45,35,25], type:'line', borderColor:'#0057ff', borderWidth:2, fill:false, tension:0.4, pointRadius:2, yAxisID:'y2' }
+    ]
+  },
+  options: { ...defaults, scales: { ...defaults.scales, y2: { position:'right', grid:{display:false}, ticks:{color:'#555',font:{size:10}} } } }
+});
+
+// C3 - Donut
+new Chart(document.getElementById('c3'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Médicaments génériques','Spécialités','Matériel médical','Compléments','Autre'],
+    datasets: [{ data:[38,27,18,12,5], backgroundColor:['#00e5b0','#0057ff','rgba(0,229,176,0.4)','rgba(0,87,255,0.4)','rgba(255,255,255,0.1)'], borderWidth:0 }]
+  },
+  options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{ color:'#888', font:{size:11}, boxWidth:10 } } }, cutout:'65%' }
+});
+
+// C4 - Scatter
+new Chart(document.getElementById('c4'), {
+  type: 'scatter',
+  data: {
+    datasets: [{
+      label:'Observations',
+      data: Array.from({length:30}, () => ({ x: 20 + Math.random()*15, y: 50 + Math.random()*200 + (Math.random()-0.3)*60 })),
+      backgroundColor: 'rgba(0,229,176,0.5)',
+      pointRadius: 5, borderWidth: 0
+    }]
+  },
+  options: { ...defaults, scales: {
+    x: { ...defaults.scales.x, title:{display:true,text:'Température (°C)',color:'#555',font:{size:10}} },
+    y: { ...defaults.scales.y, title:{display:true,text:'Cas / 1000 hab.',color:'#555',font:{size:10}} }
+  }}
+});
+
+// C5 - Multi-line wide
+new Chart(document.getElementById('c5'), {
+  type: 'line',
+  data: {
+    labels: ['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'],
+    datasets: [
+      { label:'Ventes', data:[820,940,1050,890,1100,1250,1180,1320,1150,1090,980,1400], borderColor:'#00e5b0', backgroundColor:'rgba(0,229,176,0.05)', fill:true, tension:0.4, pointRadius:3, borderWidth:2 },
+      { label:'Stocks', data:[950,880,820,910,780,730,800,720,850,900,980,850], borderColor:'#0057ff', backgroundColor:'rgba(0,87,255,0.04)', fill:true, tension:0.4, pointRadius:3, borderWidth:2, borderDash:[4,3] },
+      { label:'Commandes', data:[780,860,920,830,980,1100,1050,1180,1020,950,870,1250], borderColor:'rgba(255,150,80,0.8)', backgroundColor:'transparent', fill:false, tension:0.4, pointRadius:3, borderWidth:1.5, borderDash:[2,2] }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    plugins: {
+      legend: { display:true, position:'top', labels:{ color:'#888', font:{size:11}, boxWidth:12, padding:16 } }
+    },
+    scales: {
+      x: { grid:{color:'rgba(255,255,255,0.04)'}, ticks:{color:'#555',font:{size:11}} },
+      y: { grid:{color:'rgba(255,255,255,0.04)'}, ticks:{color:'#555',font:{size:11}} }
+    }
+  }
+});
+</script>
+</body>
+</html>
